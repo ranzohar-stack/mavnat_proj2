@@ -13,7 +13,7 @@ public class Heap
 {
     public final boolean lazyMelds;
     public final boolean lazyDecreaseKeys;
-    public HeapNode min;
+    public HeapItem min;
     // TODO: make sure they are maintained properly
     public int size;
     public int numTrees;
@@ -40,7 +40,7 @@ public class Heap
     {
         this.lazyMelds = lazyMelds;
         this.lazyDecreaseKeys = lazyDecreaseKeys;
-        this.min = new HeapNode(key,info);
+        this.min = new HeapItem(key,info);
         this.size = 1;
         this.numTrees = 1;
         this.numMarkedNodes = 0;
@@ -57,11 +57,11 @@ public class Heap
      * Insert (key,info) into the heap and return the newly generated HeapNode.
      *
      */
-    public HeapNode insert(int key, String info) 
+    public HeapItem insert(int key, String info) 
     {    
         if (this.min == null) // if our Heap is empty
         {
-            this.min = new HeapNode(key, info);
+            this.min = new HeapItem(key, info);
             return this.min;      
         }
         else { // if our Heap is not empty, create a new Heap with the new node and meld it with this
@@ -77,7 +77,7 @@ public class Heap
      * Return the minimal HeapNode, null if empty.
      *
      */
-    public HeapNode findMin()
+    public HeapItem findMin()
     {
         return this.min; 
     }
@@ -144,7 +144,7 @@ public class Heap
      * Decrease the key of x by diff and fix the heap.
      * 
      */
-    public void decreaseKey(HeapNode x, int diff) 
+    public void decreaseKey(HeapItem x, int diff) 
     {    
         //change x's key
         x.key = x.key - diff;
@@ -177,7 +177,7 @@ public class Heap
      * Delete the x from the heap.
      *
      */
-    public void delete(HeapNode x) 
+    public void delete(HeapItem x) 
     {    
         decreaseKey(x, x.key); // decrease x's key to 0
         deleteMin(); // delete the minimum, which is x
@@ -579,8 +579,7 @@ public HeapNode link(HeapNode x, HeapNode y)
      *  
      */
     public static class HeapNode{
-        public int key;
-        public String info;
+        public HeapItem item;
         public HeapNode child;
         public HeapNode next;
         public HeapNode prev;
@@ -593,14 +592,22 @@ public HeapNode link(HeapNode x, HeapNode y)
          */
         public HeapNode(int key, String info)
         {
-            this.key = key;
-            this.info = info;
+            this.item = new HeapItem(key, info);
             this.child = null;
             this.next = this;
             this.prev = this;
             this.parent = null;
             this.rank = 0; // TODO: verify correctness
             this.marked = false; // added, relevant when lazyDecreaseKeys = true
+    }
+        /**
+     * Class implementing an item in a Heap.
+     *  
+     */
+        public static class HeapItem{
+            public HeapNode node;
+            public int key;
+            public String info;
     }
 }
 }
