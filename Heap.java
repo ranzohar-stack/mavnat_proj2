@@ -14,7 +14,7 @@ public class Heap
     public final boolean lazyMelds;
     public final boolean lazyDecreaseKeys;
     public HeapNode min;
-    //new fields from here, TODO: make sure they are maintained properly
+    // TODO: make sure they are maintained properly
     public int size;
     public int numTrees;
     public int numMarkedNodes;
